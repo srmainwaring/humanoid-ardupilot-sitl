@@ -79,4 +79,4 @@ sim_vehicle.py -v Rover --model JSON --console
 - [ArduPilot Walking Robots](https://ardupilot.org/rover/docs/walking-robots.html)
 - [SITL_Models quadruped](https://github.com/ArduPilot/SITL_Models/tree/master/Gazebo)
 - [ardupilot_gazebo plugin](https://github.com/ArduPilot/ardupilot_gazebo)
-- Kajita et al. ICRA 2003 — ZMP Preview Control
+- Kajita et al. ICRA 2003 - ZMP Preview Control
