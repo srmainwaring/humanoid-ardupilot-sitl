@@ -2,8 +2,8 @@
 <sdf version="1.9">
   <world name="ardupilot_humanoid">
     <physics name="1ms" type="ignore">
-      <max_step_size>0.004</max_step_size>
       <real_time_factor>1.0</real_time_factor>
+      <max_step_size>0.001</max_step_size>
     </physics>
     <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
     <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
@@ -186,94 +186,170 @@
           </visual>
         </link>
         <joint name="l_hip_pitch" type="revolute">
-          <parent>torso</parent><child>l_hip_pitch_link</child>
+          <parent>torso</parent>
+          <child>l_hip_pitch_link</child>
           <axis>
             <xyz>0 1 0</xyz>
-            <limit><lower>-1.571</lower><upper>0.523</upper><effort>200</effort><velocity>3</velocity></limit>
-          
-          <dynamics>
-            <spring_reference>0</spring_reference>
-            <spring_stiffness>0</spring_stiffness>
-          </dynamics>
-        </axis>
+            <limit>
+              <lower>-1.571</lower>
+              <upper>0.523</upper>
+              <effort>200</effort>
+              <velocity>3</velocity>
+            </limit>    
+            <dynamics>
+              <damping>0.01</damping>
+              <!--<spring_reference>0</spring_reference>
+              <spring_stiffness>0</spring_stiffness>-->
+            </dynamics>
+          </axis>
         </joint>
         <joint name="l_knee" type="revolute">
-          <parent>l_hip_pitch_link</parent><child>l_thigh</child>
+          <parent>l_hip_pitch_link</parent>
+          <child>l_thigh</child>
           <axis>
             <xyz>0 1 0</xyz>
-            <limit><lower>0</lower><upper>2.618</upper><effort>200</effort><velocity>3</velocity></limit>
-          
-          <dynamics><damping>20.0</damping><friction>5.0</friction><spring_stiffness>500.0</spring_stiffness><spring_reference>0</spring_reference></dynamics>
-        </axis>
+            <limit>
+              <lower>0</lower>
+              <upper>2.618</upper>
+              <effort>200</effort>
+              <velocity>3</velocity>
+            </limit>          
+            <dynamics>
+              <damping>0.01</damping>
+              <!--<damping>20.0</damping>
+              <friction>5.0</friction>
+              <spring_stiffness>500.0</spring_stiffness>
+              <spring_reference>0</spring_reference>-->
+            </dynamics>
+          </axis>
         </joint>
-        <joint name="l_knee_shin" type="revolute">
-          <parent>l_thigh</parent><child>l_shin</child>
-          <axis>
+        <joint name="l_knee_shin" type="fixed">
+          <parent>l_thigh</parent>
+          <child>l_shin</child>
+          <!--<axis>
             <xyz>0 1 0</xyz>
-            <limit><lower>0</lower><upper>2.618</upper><effort>200</effort><velocity>3</velocity></limit>
-          
-          <dynamics><damping>20.0</damping><friction>5.0</friction><spring_stiffness>500.0</spring_stiffness><spring_reference>0</spring_reference></dynamics>
-        </axis>
+            <limit>
+              <lower>0</lower>
+              <upper>2.618</upper>
+              <effort>200</effort>
+              <velocity>3</velocity>
+            </limit>
+            <dynamics>
+              <damping>20.0</damping>
+              <friction>5.0</friction>
+              <spring_stiffness>500.0</spring_stiffness>
+              <spring_reference>0</spring_reference>
+            </dynamics>
+          </axis>-->
         </joint>
-        <joint name="l_ankle" type="revolute">
-          <parent>l_shin</parent><child>l_foot</child>
-          <axis>
+        <joint name="l_ankle" type="fixed">
+          <parent>l_shin</parent>
+          <child>l_foot</child>
+          <!--<axis>
             <xyz>0 1 0</xyz>
-            <limit><lower>-0.5</lower><upper>0.5</upper><effort>100</effort><velocity>3</velocity></limit>
-          
-          <dynamics><damping>20.0</damping><friction>5.0</friction><spring_stiffness>500.0</spring_stiffness><spring_reference>0</spring_reference></dynamics>
-        </axis>
+            <limit>
+              <lower>-0.5</lower>
+              <upper>0.5</upper>
+              <effort>100</effort>
+              <velocity>3</velocity>
+            </limit>
+            <dynamics>
+              <damping>20.0</damping>
+              <friction>5.0</friction>
+              <spring_stiffness>500.0</spring_stiffness>
+              <spring_reference>0</spring_reference>
+            </dynamics>
+          </axis>-->
         </joint>
         <joint name="r_hip_pitch" type="revolute">
-          <parent>torso</parent><child>r_hip_pitch_link</child>
+          <parent>torso</parent>
+          <child>r_hip_pitch_link</child>
           <axis>
             <xyz>0 1 0</xyz>
-            <limit><lower>-1.571</lower><upper>0.523</upper><effort>200</effort><velocity>3</velocity></limit>
-          
-          <dynamics>
-            <spring_reference>0</spring_reference>
-            <spring_stiffness>0</spring_stiffness>
-          </dynamics>
-        </axis>
+            <limit>
+              <lower>-1.571</lower>
+              <upper>0.523</upper>
+              <effort>200</effort>
+              <velocity>3</velocity>
+            </limit>          
+            <dynamics>
+              <damping>0.01</damping>
+              <!--<spring_reference>0</spring_reference>
+              <spring_stiffness>0</spring_stiffness>-->
+            </dynamics>
+          </axis>
         </joint>
         <joint name="r_knee" type="revolute">
-          <parent>r_hip_pitch_link</parent><child>r_thigh</child>
+          <parent>r_hip_pitch_link</parent>
+          <child>r_thigh</child>
           <axis>
             <xyz>0 1 0</xyz>
-            <limit><lower>0</lower><upper>2.618</upper><effort>200</effort><velocity>3</velocity></limit>
-          
-          <dynamics><damping>20.0</damping><friction>5.0</friction><spring_stiffness>500.0</spring_stiffness><spring_reference>0</spring_reference></dynamics>
-        </axis>
+            <limit>
+              <lower>0</lower>
+              <upper>2.618</upper>
+              <effort>200</effort>
+              <velocity>3</velocity>
+            </limit>        
+            <dynamics>
+              <damping>0.01</damping>
+              <!--<damping>20.0</damping>
+              <friction>5.0</friction>
+              <spring_stiffness>500.0</spring_stiffness>
+              <spring_reference>0</spring_reference>-->
+            </dynamics>
+          </axis>
         </joint>
-        <joint name="r_knee_shin" type="revolute">
-          <parent>r_thigh</parent><child>r_shin</child>
-          <axis>
+        <joint name="r_knee_shin" type="fixed">
+          <parent>r_thigh</parent>
+          <child>r_shin</child>
+          <!--<axis>
             <xyz>0 1 0</xyz>
-            <limit><lower>0</lower><upper>2.618</upper><effort>200</effort><velocity>3</velocity></limit>
-          
-          <dynamics><damping>20.0</damping><friction>5.0</friction><spring_stiffness>500.0</spring_stiffness><spring_reference>0</spring_reference></dynamics>
-        </axis>
+            <limit>
+              <lower>0</lower>
+              <upper>2.618</upper>
+              <effort>200</effort>
+              <velocity>3</velocity>
+            </limit>          
+            <dynamics>
+              <damping>20.0</damping>
+              <friction>5.0</friction>
+              <spring_stiffness>500.0</spring_stiffness>
+              <spring_reference>0</spring_reference>
+            </dynamics>
+          </axis>-->
         </joint>
-        <joint name="r_ankle" type="revolute">
-          <parent>r_shin</parent><child>r_foot</child>
-          <axis>
+        <joint name="r_ankle" type="fixed">
+          <parent>r_shin</parent>
+          <child>r_foot</child>
+          <!--<axis>
             <xyz>0 1 0</xyz>
-            <limit><lower>-0.5</lower><upper>0.5</upper><effort>100</effort><velocity>3</velocity></limit>
-          
-          <dynamics><damping>20.0</damping><friction>5.0</friction><spring_stiffness>500.0</spring_stiffness><spring_reference>0</spring_reference></dynamics>
-        </axis>
+            <limit>
+              <lower>-0.5</lower>
+              <upper>0.5</upper>
+              <effort>100</effort>
+              <velocity>3</velocity>
+            </limit>          
+            <dynamics>
+              <damping>20.0</damping>
+              <friction>5.0</friction>
+              <spring_stiffness>500.0</spring_stiffness>
+              <spring_reference>0</spring_reference>
+            </dynamics>
+          </axis>-->
         </joint>
         <plugin name="ArduPilotPlugin" filename="ArduPilotPlugin">
           <fdm_addr>127.0.0.1</fdm_addr>
           <fdm_port_in>9002</fdm_port_in>
           <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
-          <lock_step>0</lock_step>
+          <lock_step>1</lock_step>
+          <no_time_sync>1</no_time_sync>
+          <have_32_channels>0</have_32_channels>
           <modelXYZToAirplaneXForwardZDown degrees="true">0 0 0 180 0 0</modelXYZToAirplaneXForwardZDown>
           <gazeboXYZToNED degrees="true">0 0 0 180 0 90</gazeboXYZToNED>
           <imuName>torso::imu_sensor</imuName>
           <control channel="0">
             <jointName>l_hip_pitch</jointName>
-            <useForce>1</useForce>
+            <!--<useForce>1</useForce>-->
             <multiplier>1.571</multiplier>
             <offset>-0.5</offset>
             <servo_min>1000</servo_min>
@@ -283,27 +359,36 @@
           </control>
           <control channel="1">
             <jointName>r_hip_pitch</jointName>
-            <type>POSITION</type>
+            <multiplier>1.571</multiplier>
+            <offset>-0.5</offset>
+            <servo_min>1000</servo_min>
+            <servo_max>2000</servo_max>
+            <type>COMMAND</type>
             <cmd_topic>/r_hip_pitch/cmd</cmd_topic>
-            <p_gain>3</p_gain>
-            <servo_min>1000</servo_min><servo_max>2000</servo_max>
-            <multiplier>1.571</multiplier><offset>-0.5</offset>
+            <!--<type>POSITION</type>
+            <p_gain>3</p_gain>-->
           </control>
           <control channel="2">
             <jointName>l_knee_shin</jointName>
-            <type>POSITION</type>
+            <multiplier>2.618</multiplier>
+            <offset>-0.5</offset>
+            <servo_min>1000</servo_min>
+            <servo_max>2000</servo_max>
+            <type>COMMAND</type>
             <cmd_topic>/l_knee/cmd</cmd_topic>
-            <p_gain>3</p_gain>
-            <servo_min>1000</servo_min><servo_max>2000</servo_max>
-            <multiplier>2.618</multiplier><offset>-0.5</offset>
+            <!--<type>POSITION</type>
+            <p_gain>3</p_gain>-->
           </control>
           <control channel="3">
             <jointName>r_knee_shin</jointName>
-            <type>POSITION</type>
+            <multiplier>2.618</multiplier>
+            <offset>-0.5</offset>
+            <servo_min>1000</servo_min>
+            <servo_max>2000</servo_max>
+            <type>COMMAND</type>
             <cmd_topic>/r_knee/cmd</cmd_topic>
-            <p_gain>3</p_gain>
-            <servo_min>1000</servo_min><servo_max>2000</servo_max>
-            <multiplier>2.618</multiplier><offset>-0.5</offset>
+            <!--<type>POSITION</type>
+            <p_gain>3</p_gain>-->
           </control>
         </plugin>
     
@@ -315,47 +400,47 @@
                 name="gz::sim::systems::JointPositionController">
           <joint_name>l_hip_pitch</joint_name>
           <topic>/l_hip_pitch/cmd</topic>
-          <initial_position>-0.09</initial_position>
-          <p_gain>10</p_gain>
+          <!--<initial_position>-0.09</initial_position>-->
+          <p_gain>100</p_gain>
           <i_gain>0</i_gain>
-          <d_gain>0.1</d_gain>
-          <cmd_max>5</cmd_max>
-          <cmd_min>-5</cmd_min>
+          <d_gain>0.01</d_gain>
+          <cmd_max>10000</cmd_max>
+          <cmd_min>-10000</cmd_min>
         </plugin>
         <plugin filename="gz-sim-joint-position-controller-system"
                 name="gz::sim::systems::JointPositionController">
           <joint_name>r_hip_pitch</joint_name>
           <topic>/r_hip_pitch/cmd</topic>
-          <initial_position>-0.09</initial_position>
-          <p_gain>3</p_gain>
-          <i_gain>0.01</i_gain>
-          <d_gain>10.0</d_gain>
-          <cmd_max>30</cmd_max>
-          <cmd_min>-30</cmd_min>
+          <!--<initial_position>-0.09</initial_position>-->
+          <p_gain>100</p_gain>
+          <i_gain>0</i_gain>
+          <d_gain>0.01</d_gain>
+          <cmd_max>10000</cmd_max>
+          <cmd_min>-10000</cmd_min>
         </plugin>
         <plugin filename="gz-sim-joint-position-controller-system"
                 name="gz::sim::systems::JointPositionController">
           <joint_name>l_knee</joint_name>
           <topic>/l_knee/cmd</topic>
-          <initial_position>0.35</initial_position>
-          <p_gain>3</p_gain>
-          <i_gain>0.01</i_gain>
-          <d_gain>10.0</d_gain>
-          <cmd_max>30</cmd_max>
-          <cmd_min>-30</cmd_min>
+          <!--<initial_position>0.35</initial_position>-->
+          <p_gain>100</p_gain>
+          <i_gain>0</i_gain>
+          <d_gain>0.01</d_gain>
+          <cmd_max>10000</cmd_max>
+          <cmd_min>-10000</cmd_min>
         </plugin>
         <plugin filename="gz-sim-joint-position-controller-system"
                 name="gz::sim::systems::JointPositionController">
           <joint_name>r_knee</joint_name>
           <topic>/r_knee/cmd</topic>
-          <initial_position>0.35</initial_position>
-          <p_gain>3</p_gain>
-          <i_gain>0.01</i_gain>
-          <d_gain>10.0</d_gain>
-          <cmd_max>30</cmd_max>
-          <cmd_min>-30</cmd_min>
+          <!--<initial_position>0.35</initial_position>-->
+          <p_gain>100</p_gain>
+          <i_gain>0</i_gain>
+          <d_gain>0.01</d_gain>
+          <cmd_max>10000</cmd_max>
+          <cmd_min>-10000</cmd_min>
         </plugin>
-        <plugin filename="gz-sim-apply-joint-force-system"
+        <!--<plugin filename="gz-sim-apply-joint-force-system"
                 name="gz::sim::systems::ApplyJointForce">
             <joint_name>l_hip_pitch</joint_name>
         </plugin>
@@ -378,7 +463,7 @@
         <plugin filename="gz-sim-apply-joint-force-system"
                 name="gz::sim::systems::ApplyJointForce">
             <joint_name>r_ankle</joint_name>
-        </plugin>
+        </plugin>-->
       </model>
   </world>
 </sdf>
