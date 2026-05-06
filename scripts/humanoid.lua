@@ -1,6 +1,6 @@
 -- humanoid.lua
 -- Bipedal walking gait controller for ArduPilot Rover SITL
-local THIGH_LEN=200.0; local SHIN_LEN=200.0; local LEG_LEN=400.0
+local THIGH_LEN=200.0; local SHIN_LEN=200.0; local LEG_LEN=400.0; local STAND_HEIGHT=360.0
 local CH_L_HIP=0; local CH_R_HIP=1; local CH_L_KNEE=2
 local CH_R_KNEE=3; local CH_L_ANKLE=4; local CH_R_ANKLE=5
 local PWM_NEUTRAL=1500; local PWM_MIN=1000; local PWM_MAX=2000
@@ -34,40 +34,41 @@ local function solve_ik(fx,fz)
   return hip,knee
 end
 local function stand_pose()
-  local hip,knee=solve_ik(0,LEG_LEN); local ankle=-hip
-  set_joints(hip,knee,ankle,hip,knee,ankle)
+  local hip,knee=solve_ik(0,STAND_HEIGHT)
+  gcs:send_text(6,"STAND h:"..string.format("%.2f",hip).." k:"..string.format("%.2f",knee))
+  set_joints(hip,knee,-hip,hip,knee,-hip)
 end
 local function update()
   if not arming:is_armed() then stand_pose(); gait_state=S_STAND; phase_start_ms=millis():tofloat(); return update,LOOP_PERIOD_MS end
-  local thr=rc:get_pwm(3); local walking=(thr~=nil)and(thr>1550)
+  local thr=rc:get_pwm(3); gcs:send_text(6,"THR:"..tostring(thr)); local walking=(thr~=nil)and(thr>1550)
   if not walking then stand_pose(); gait_state=S_STAND; phase_start_ms=millis():tofloat(); return update,LOOP_PERIOD_MS end
   local now=millis():tofloat(); local elapsed=now-phase_start_ms
   if gait_state==S_STAND then gait_state=S_SHIFT_RIGHT; phase_start_ms=now; elapsed=0 end
   local t_raw=elapsed/(PHASE_DUR_MS*1.0); local t=smoothstep(t_raw)
   if gait_state==S_SHIFT_RIGHT then
-    local hip,knee=solve_ik(0,LEG_LEN)
+    local hip,knee=solve_ik(0,STAND_HEIGHT)
     set_joints(hip,knee,lerp(0,ZMP_ANKLE_UNLOAD,t),hip,knee,lerp(0,ZMP_ANKLE_LOAD,t))
     if t_raw>=1 then gait_state=S_SWING_LEFT; phase_start_ms=now end
   elseif gait_state==S_SWING_LEFT then
-    local rh,rk=solve_ik(0,LEG_LEN); local sw_z=LEG_LEN-STEP_HEIGHT*math.sin(t_raw*math.pi)
+    local rh,rk=solve_ik(0,STAND_HEIGHT); local sw_z=LEG_LEN-STEP_HEIGHT*math.sin(t_raw*math.pi)
     local lh,lk=solve_ik(lerp(0,STEP_LENGTH,t),sw_z)
     set_joints(lh,lk,-lh,rh,rk,ZMP_ANKLE_LOAD)
     if t_raw>=1 then gait_state=S_PLANT_LEFT; phase_start_ms=now end
   elseif gait_state==S_PLANT_LEFT then
-    local lh,lk=solve_ik(STEP_LENGTH,LEG_LEN); local rh,rk=solve_ik(0,LEG_LEN)
+    local lh,lk=solve_ik(STEP_LENGTH,LEG_LEN); local rh,rk=solve_ik(0,STAND_HEIGHT)
     set_joints(lh,lk,lerp(ZMP_ANKLE_UNLOAD,0,t),rh,rk,lerp(ZMP_ANKLE_LOAD,0,t))
     if t_raw>=1 then gait_state=S_SHIFT_LEFT; phase_start_ms=now end
   elseif gait_state==S_SHIFT_LEFT then
-    local hip,knee=solve_ik(0,LEG_LEN)
+    local hip,knee=solve_ik(0,STAND_HEIGHT)
     set_joints(hip,knee,lerp(0,ZMP_ANKLE_LOAD,t),hip,knee,lerp(0,ZMP_ANKLE_UNLOAD,t))
     if t_raw>=1 then gait_state=S_SWING_RIGHT; phase_start_ms=now end
   elseif gait_state==S_SWING_RIGHT then
-    local lh,lk=solve_ik(0,LEG_LEN); local sw_z=LEG_LEN-STEP_HEIGHT*math.sin(t_raw*math.pi)
+    local lh,lk=solve_ik(0,STAND_HEIGHT); local sw_z=LEG_LEN-STEP_HEIGHT*math.sin(t_raw*math.pi)
     local rh,rk=solve_ik(lerp(0,STEP_LENGTH,t),sw_z)
     set_joints(lh,lk,ZMP_ANKLE_LOAD,rh,rk,-rh)
     if t_raw>=1 then gait_state=S_PLANT_RIGHT; phase_start_ms=now end
   elseif gait_state==S_PLANT_RIGHT then
-    local rh,rk=solve_ik(STEP_LENGTH,LEG_LEN); local lh,lk=solve_ik(0,LEG_LEN)
+    local rh,rk=solve_ik(STEP_LENGTH,LEG_LEN); local lh,lk=solve_ik(0,STAND_HEIGHT)
     set_joints(lh,lk,lerp(ZMP_ANKLE_LOAD,0,t),rh,rk,lerp(ZMP_ANKLE_UNLOAD,0,t))
     if t_raw>=1 then gait_state=S_SHIFT_RIGHT; phase_start_ms=now end
   end
